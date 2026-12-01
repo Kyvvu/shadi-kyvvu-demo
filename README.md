@@ -1,5 +1,8 @@
 # A coding agent under SHADI and Kyvvu
 
+> Walkthrough on the AGNTCY blog: [Running a reference monitor inside SHADI](https://blogs.agntcy.org/technical/2026/11/30/shadi-kyvvu-coding-agent.html).
+
+
 We want agents that do not do things we do not want them to do. The classic
 tool for that is a [reference
 monitor](https://en.wikipedia.org/wiki/Reference_monitor): a component that
