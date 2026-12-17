@@ -81,8 +81,9 @@ generated directories.
 | 2026-11-18 | 0.2.0 | 1.1.0 / 1.1.0 | 3.14 | macOS, Apple Silicon (Seatbelt; `Errno 1 Operation not permitted`) |
 | 2026-12-07 | 0.4.0 | 1.1.0 / 1.1.0 | 3.14 | macOS, Apple Silicon (Seatbelt; `Errno 1 Operation not permitted`) |
 | 2026-12-07 | 0.6.0 | 1.1.0 / 1.1.0 | 3.13 | Linux 6.18 (Landlock; `Errno 13 Permission denied`) |
+| 2026-12-16 | 0.6.0 | 2.0.1 / 2.0.2 | 3.13 | Linux 6.18 (Landlock; `Errno 13 Permission denied`) |
 
-`run.sh` pins `kyvvu==1.1.0`; override with `KYVVU_VERSION=...`.
+`run.sh` pins `kyvvu==2.0.1`; override with `KYVVU_VERSION=...`. From 2.0 on, the engine and the integrations are open source (Apache-2.0): [kyvvu-engine](https://github.com/Kyvvu/kyvvu-engine) and [kyvvu-integrations](https://github.com/Kyvvu/kyvvu-integrations).
 
 ## Files
 
