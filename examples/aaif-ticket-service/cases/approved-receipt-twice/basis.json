@@ -1,0 +1,14 @@
+{
+  "answer_follows": {
+    "document": "AAIF #82: scope of the first Goose/Kyvvu comparison",
+    "url": "https://github.com/aaif/wg-observability-and-traceability/issues/82#issuecomment-7799653946"
+  },
+  "checks": [
+    "effect_correlation"
+  ],
+  "evaluation_context": {
+    "action": "P1",
+    "tenant": "demo-tenant",
+    "service": "test-ticket-service"
+  }
+}

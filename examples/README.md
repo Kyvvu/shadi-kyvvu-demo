@@ -25,3 +25,7 @@ A rule only works if the harness declares the steps involved, with the
 properties the rule names. The first policy, for example, requires that a read
 of a private repository is declared with `data.classification: confidential`
 and a public repository with `target.trust: external`.
+
+## A run without SHADI: the AAIF ticket example
+
+[`aaif-ticket-service/`](aaif-ticket-service/) is a separate example for the AAIF Observability & Traceability working group. It runs a small agent against a mock ticket service and saves what kyvvu-engine exports as OTLP. It has its own README and is not part of `./run.sh examples`.

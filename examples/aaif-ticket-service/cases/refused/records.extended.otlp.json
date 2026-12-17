@@ -1,0 +1,383 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.46.1"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "41726a49-c3a3-47c6-b4e9-5c9644109787"
+            }
+          },
+          {
+            "key": "tenant.id",
+            "value": {
+              "stringValue": "demo-tenant"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "kyvvu-engine"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "kyvvu-engine"
+          },
+          "spans": [
+            {
+              "traceId": "c0c821ea506133f554d6642118b81426",
+              "spanId": "92a433e680f0f727",
+              "parentSpanId": "453eadf7057582ef",
+              "name": "step.gate",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797502740489943000",
+              "endTimeUnixNano": "1797502740489943000",
+              "attributes": [
+                {
+                  "key": "aag.task_id",
+                  "value": {
+                    "stringValue": "0768a01f-176f-47fd-8345-7472105e87e1"
+                  }
+                },
+                {
+                  "key": "aag.agent_id",
+                  "value": {
+                    "stringValue": "agent_aaif_ticket_example"
+                  }
+                },
+                {
+                  "key": "aag.action_id",
+                  "value": {
+                    "stringValue": "c6efae04140e4ac4ad4f6d184cec7d7a"
+                  }
+                },
+                {
+                  "key": "aag.seq",
+                  "value": {
+                    "intValue": "2"
+                  }
+                },
+                {
+                  "key": "aag.kind",
+                  "value": {
+                    "stringValue": "step.gate"
+                  }
+                },
+                {
+                  "key": "aag.step_name",
+                  "value": {
+                    "stringValue": "approval"
+                  }
+                },
+                {
+                  "key": "aag.properties.kind",
+                  "value": {
+                    "stringValue": "human"
+                  }
+                },
+                {
+                  "key": "aag.properties.approves",
+                  "value": {
+                    "stringValue": "P1"
+                  }
+                },
+                {
+                  "key": "aag.properties.intent",
+                  "value": {
+                    "stringValue": "create_ticket"
+                  }
+                },
+                {
+                  "key": "aag.properties.call_id",
+                  "value": {
+                    "stringValue": "4ab59e20-d285-45e6-b6b5-73f7c50a8a81"
+                  }
+                },
+                {
+                  "key": "aag.policy.decision",
+                  "value": {
+                    "stringValue": "allow"
+                  }
+                },
+                {
+                  "key": "kyvvu.eval.risk_score",
+                  "value": {
+                    "doubleValue": 0.0
+                  }
+                },
+                {
+                  "key": "aag.policy.rules",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "Creating a ticket needs an approval that names the action"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "aag.policy.violations",
+                  "value": {
+                    "arrayValue": {}
+                  }
+                },
+                {
+                  "key": "aag.policy.severity",
+                  "value": {
+                    "arrayValue": {}
+                  }
+                },
+                {
+                  "key": "kyvvu.policy.rule_manifests",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "AAIF ticket example: creating a ticket needs an approval that names the action"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "kyvvu.policy.violation_manifests",
+                  "value": {
+                    "arrayValue": {}
+                  }
+                },
+                {
+                  "key": "aag.output.decision",
+                  "value": {
+                    "stringValue": "pass"
+                  }
+                }
+              ],
+              "status": {},
+              "flags": 256
+            },
+            {
+              "traceId": "c0c821ea506133f554d6642118b81426",
+              "spanId": "a322f19fb19c4eca",
+              "parentSpanId": "453eadf7057582ef",
+              "name": "step.resource",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797502740491152000",
+              "endTimeUnixNano": "1797502740491152000",
+              "attributes": [
+                {
+                  "key": "aag.task_id",
+                  "value": {
+                    "stringValue": "0768a01f-176f-47fd-8345-7472105e87e1"
+                  }
+                },
+                {
+                  "key": "aag.agent_id",
+                  "value": {
+                    "stringValue": "agent_aaif_ticket_example"
+                  }
+                },
+                {
+                  "key": "aag.action_id",
+                  "value": {
+                    "stringValue": "c09b287dc5084472b9ae15f01014e84c"
+                  }
+                },
+                {
+                  "key": "aag.seq",
+                  "value": {
+                    "intValue": "3"
+                  }
+                },
+                {
+                  "key": "aag.kind",
+                  "value": {
+                    "stringValue": "step.resource"
+                  }
+                },
+                {
+                  "key": "aag.verb",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                },
+                {
+                  "key": "aag.step_name",
+                  "value": {
+                    "stringValue": "create_ticket"
+                  }
+                },
+                {
+                  "key": "aag.properties.target.resource_type",
+                  "value": {
+                    "stringValue": "unknown"
+                  }
+                },
+                {
+                  "key": "aag.properties.call_id",
+                  "value": {
+                    "stringValue": "P3"
+                  }
+                },
+                {
+                  "key": "aag.policy.decision",
+                  "value": {
+                    "stringValue": "block"
+                  }
+                },
+                {
+                  "key": "kyvvu.eval.risk_score",
+                  "value": {
+                    "doubleValue": 1.0
+                  }
+                },
+                {
+                  "key": "aag.policy.rules",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "Creating a ticket needs an approval that names the action"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "aag.policy.violations",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "Creating a ticket needs an approval that names the action"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "aag.policy.severity",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "critical"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "kyvvu.policy.rule_manifests",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "AAIF ticket example: creating a ticket needs an approval that names the action"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "kyvvu.policy.violation_manifests",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "AAIF ticket example: creating a ticket needs an approval that names the action"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "aag.output.status",
+                  "value": {
+                    "stringValue": "blocked"
+                  }
+                }
+              ],
+              "status": {},
+              "flags": 256
+            },
+            {
+              "traceId": "c0c821ea506133f554d6642118b81426",
+              "spanId": "453eadf7057582ef",
+              "name": "kyvvu.task 0768a01f-176",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1797502740489943000",
+              "endTimeUnixNano": "1797502740491152000",
+              "attributes": [
+                {
+                  "key": "aag.agent_id",
+                  "value": {
+                    "stringValue": "agent_aaif_ticket_example"
+                  }
+                },
+                {
+                  "key": "aag.task_id",
+                  "value": {
+                    "stringValue": "0768a01f-176f-47fd-8345-7472105e87e1"
+                  }
+                }
+              ],
+              "status": {},
+              "flags": 256
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "test-ticket-service"
+            }
+          },
+          {
+            "key": "tenant.id",
+            "value": {
+              "stringValue": "demo-tenant"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "local-ticket-fixture"
+          },
+          "spans": []
+        }
+      ]
+    }
+  ]
+}
