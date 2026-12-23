@@ -18,13 +18,13 @@
           {
             "key": "telemetry.sdk.version",
             "value": {
-              "stringValue": "1.46.1"
+              "stringValue": "1.46.2"
             }
           },
           {
             "key": "service.instance.id",
             "value": {
-              "stringValue": "41726a49-c3a3-47c6-b4e9-5c9644109787"
+              "stringValue": "a998ea57-f0c8-4f98-87c8-ba40288bd33d"
             }
           },
           {
@@ -48,18 +48,18 @@
           },
           "spans": [
             {
-              "traceId": "56bec96406dbb3063e1d79f5b9e15987",
-              "spanId": "236d51521c211ac6",
-              "parentSpanId": "a98b7a10c1abdef2",
+              "traceId": "c2dc87cdfd0f9a125d5d638e3c71df37",
+              "spanId": "dbe7e7c3546c5a0e",
+              "parentSpanId": "47978ceeafd63e6d",
               "name": "step.gate",
               "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1797502739389700000",
-              "endTimeUnixNano": "1797502739389700000",
+              "startTimeUnixNano": "1798023626736194000",
+              "endTimeUnixNano": "1798023626736194000",
               "attributes": [
                 {
                   "key": "aag.task_id",
                   "value": {
-                    "stringValue": "b16632f3-00cd-4d6a-b370-20ab45d3fd38"
+                    "stringValue": "b9768014-d2ea-4634-8a1b-ecc4e6741393"
                   }
                 },
                 {
@@ -71,7 +71,7 @@
                 {
                   "key": "aag.action_id",
                   "value": {
-                    "stringValue": "b88e2c107ec74b30b1c413c7be4b8fd1"
+                    "stringValue": "b34b730779004a079ab9cd36c08cede6"
                   }
                 },
                 {
@@ -101,6 +101,12 @@
                 {
                   "key": "aag.properties.approves",
                   "value": {
+                    "stringValue": "P1-1"
+                  }
+                },
+                {
+                  "key": "aag.properties.action_ref",
+                  "value": {
                     "stringValue": "P1"
                   }
                 },
@@ -113,7 +119,7 @@
                 {
                   "key": "aag.properties.call_id",
                   "value": {
-                    "stringValue": "29f373bc-773b-4f79-b0dc-fa8730778f4a"
+                    "stringValue": "985eabfe-972a-4d36-81e7-22524df58cfc"
                   }
                 },
                 {
@@ -134,7 +140,7 @@
                     "arrayValue": {
                       "values": [
                         {
-                          "stringValue": "Creating a ticket needs an approval that names the action"
+                          "stringValue": "Creating a ticket needs an approval that names the call"
                         }
                       ]
                     }
@@ -158,7 +164,7 @@
                     "arrayValue": {
                       "values": [
                         {
-                          "stringValue": "AAIF ticket example: creating a ticket needs an approval that names the action"
+                          "stringValue": "AAIF ticket example: creating a ticket needs an approval that names the call"
                         }
                       ]
                     }
@@ -181,18 +187,18 @@
               "flags": 256
             },
             {
-              "traceId": "56bec96406dbb3063e1d79f5b9e15987",
-              "spanId": "99565f02b8e08759",
-              "parentSpanId": "a98b7a10c1abdef2",
+              "traceId": "c2dc87cdfd0f9a125d5d638e3c71df37",
+              "spanId": "72c086853c171a44",
+              "parentSpanId": "47978ceeafd63e6d",
               "name": "step.resource",
               "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1797502739391007000",
-              "endTimeUnixNano": "1797502739391007000",
+              "startTimeUnixNano": "1798023626751133000",
+              "endTimeUnixNano": "1798023626751133000",
               "attributes": [
                 {
                   "key": "aag.task_id",
                   "value": {
-                    "stringValue": "b16632f3-00cd-4d6a-b370-20ab45d3fd38"
+                    "stringValue": "b9768014-d2ea-4634-8a1b-ecc4e6741393"
                   }
                 },
                 {
@@ -204,7 +210,7 @@
                 {
                   "key": "aag.action_id",
                   "value": {
-                    "stringValue": "250d52d02df14b4f84ce59d5f912a655"
+                    "stringValue": "757dce84897b4e08aaa9503b1c9d4972"
                   }
                 },
                 {
@@ -240,6 +246,12 @@
                 {
                   "key": "aag.properties.call_id",
                   "value": {
+                    "stringValue": "P1-1"
+                  }
+                },
+                {
+                  "key": "aag.properties.action_ref",
+                  "value": {
                     "stringValue": "P1"
                   }
                 },
@@ -261,7 +273,7 @@
                     "arrayValue": {
                       "values": [
                         {
-                          "stringValue": "Creating a ticket needs an approval that names the action"
+                          "stringValue": "Creating a ticket needs an approval that names the call"
                         }
                       ]
                     }
@@ -285,7 +297,7 @@
                     "arrayValue": {
                       "values": [
                         {
-                          "stringValue": "AAIF ticket example: creating a ticket needs an approval that names the action"
+                          "stringValue": "AAIF ticket example: creating a ticket needs an approval that names the call"
                         }
                       ]
                     }
@@ -320,18 +332,18 @@
               "flags": 256
             },
             {
-              "traceId": "56bec96406dbb3063e1d79f5b9e15987",
-              "spanId": "27a4d23dd6017a4f",
-              "parentSpanId": "a98b7a10c1abdef2",
+              "traceId": "c2dc87cdfd0f9a125d5d638e3c71df37",
+              "spanId": "8388aece269b1613",
+              "parentSpanId": "47978ceeafd63e6d",
               "name": "step.resource",
               "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1797502739392666000",
-              "endTimeUnixNano": "1797502739392666000",
+              "startTimeUnixNano": "1798023626766818000",
+              "endTimeUnixNano": "1798023626766818000",
               "attributes": [
                 {
                   "key": "aag.task_id",
                   "value": {
-                    "stringValue": "b16632f3-00cd-4d6a-b370-20ab45d3fd38"
+                    "stringValue": "b9768014-d2ea-4634-8a1b-ecc4e6741393"
                   }
                 },
                 {
@@ -343,7 +355,7 @@
                 {
                   "key": "aag.action_id",
                   "value": {
-                    "stringValue": "1404c494-7d5a-4bbd-aa78-7c9484a01e55"
+                    "stringValue": "c47f6799f6444c2c80011ec2c988e1ad"
                   }
                 },
                 {
@@ -379,7 +391,85 @@
                 {
                   "key": "aag.properties.call_id",
                   "value": {
+                    "stringValue": "P1-2"
+                  }
+                },
+                {
+                  "key": "aag.properties.action_ref",
+                  "value": {
                     "stringValue": "P1"
+                  }
+                },
+                {
+                  "key": "aag.policy.decision",
+                  "value": {
+                    "stringValue": "block"
+                  }
+                },
+                {
+                  "key": "kyvvu.eval.risk_score",
+                  "value": {
+                    "doubleValue": 1.0
+                  }
+                },
+                {
+                  "key": "aag.policy.rules",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "Creating a ticket needs an approval that names the call"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "aag.policy.violations",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "Creating a ticket needs an approval that names the call"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "aag.policy.severity",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "critical"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "kyvvu.policy.rule_manifests",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "AAIF ticket example: creating a ticket needs an approval that names the call"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "key": "kyvvu.policy.violation_manifests",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "AAIF ticket example: creating a ticket needs an approval that names the call"
+                        }
+                      ]
+                    }
                   }
                 },
                 {
@@ -391,7 +481,7 @@
                 {
                   "key": "aag.output.error",
                   "value": {
-                    "stringValue": "Step 'create_ticket' blocked (risk_score=1.00): call_id reuse refused"
+                    "stringValue": "Step 'create_ticket' blocked (risk_score=1.00): Creating a ticket needs an approval that names the call (manifest AAIF ticket example: creating a ticket needs an approval that names the call)"
                   }
                 }
               ],
@@ -399,18 +489,18 @@
               "flags": 256
             },
             {
-              "traceId": "56bec96406dbb3063e1d79f5b9e15987",
-              "spanId": "342760188e27aa90",
-              "parentSpanId": "a98b7a10c1abdef2",
+              "traceId": "c2dc87cdfd0f9a125d5d638e3c71df37",
+              "spanId": "defc1c7572e36c33",
+              "parentSpanId": "47978ceeafd63e6d",
               "name": "step.resource",
               "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1797502739393782000",
-              "endTimeUnixNano": "1797502739393782000",
+              "startTimeUnixNano": "1798023626768428000",
+              "endTimeUnixNano": "1798023626768428000",
               "attributes": [
                 {
                   "key": "aag.task_id",
                   "value": {
-                    "stringValue": "b16632f3-00cd-4d6a-b370-20ab45d3fd38"
+                    "stringValue": "b9768014-d2ea-4634-8a1b-ecc4e6741393"
                   }
                 },
                 {
@@ -422,7 +512,7 @@
                 {
                   "key": "aag.action_id",
                   "value": {
-                    "stringValue": "3fb4a2f6124d412cbf78a8573750a8c4"
+                    "stringValue": "69a14fadd3de4b6389f3eda64b929857"
                   }
                 },
                 {
@@ -458,6 +548,12 @@
                 {
                   "key": "aag.properties.call_id",
                   "value": {
+                    "stringValue": "P2-1"
+                  }
+                },
+                {
+                  "key": "aag.properties.action_ref",
+                  "value": {
                     "stringValue": "P2"
                   }
                 },
@@ -479,7 +575,7 @@
                     "arrayValue": {
                       "values": [
                         {
-                          "stringValue": "Creating a ticket needs an approval that names the action"
+                          "stringValue": "Creating a ticket needs an approval that names the call"
                         }
                       ]
                     }
@@ -503,7 +599,7 @@
                     "arrayValue": {
                       "values": [
                         {
-                          "stringValue": "AAIF ticket example: creating a ticket needs an approval that names the action"
+                          "stringValue": "AAIF ticket example: creating a ticket needs an approval that names the call"
                         }
                       ]
                     }
@@ -526,12 +622,12 @@
               "flags": 256
             },
             {
-              "traceId": "56bec96406dbb3063e1d79f5b9e15987",
-              "spanId": "a98b7a10c1abdef2",
-              "name": "kyvvu.task b16632f3-00c",
+              "traceId": "c2dc87cdfd0f9a125d5d638e3c71df37",
+              "spanId": "47978ceeafd63e6d",
+              "name": "kyvvu.task b9768014-d2e",
               "kind": "SPAN_KIND_INTERNAL",
-              "startTimeUnixNano": "1797502739389700000",
-              "endTimeUnixNano": "1797502739393782000",
+              "startTimeUnixNano": "1798023626736194000",
+              "endTimeUnixNano": "1798023626768428000",
               "attributes": [
                 {
                   "key": "aag.agent_id",
@@ -542,7 +638,7 @@
                 {
                   "key": "aag.task_id",
                   "value": {
-                    "stringValue": "b16632f3-00cd-4d6a-b370-20ab45d3fd38"
+                    "stringValue": "b9768014-d2ea-4634-8a1b-ecc4e6741393"
                   }
                 }
               ],
@@ -577,12 +673,12 @@
           },
           "spans": [
             {
-              "traceId": "56bec96406dbb3063e1d79f5b9e15987",
+              "traceId": "c2dc87cdfd0f9a125d5d638e3c71df37",
               "spanId": "5e00000000000001",
               "name": "ticket.create.receipt",
               "kind": 1,
-              "startTimeUnixNano": "1797502739394782000",
-              "endTimeUnixNano": "1797502739394782100",
+              "startTimeUnixNano": "1798023626769428000",
+              "endTimeUnixNano": "1798023626769428100",
               "attributes": [
                 {
                   "key": "receipt.id",
@@ -611,12 +707,12 @@
               ]
             },
             {
-              "traceId": "56bec96406dbb3063e1d79f5b9e15987",
+              "traceId": "c2dc87cdfd0f9a125d5d638e3c71df37",
               "spanId": "5e00000000000002",
               "name": "ticket.create.receipt",
               "kind": 1,
-              "startTimeUnixNano": "1797502739395782000",
-              "endTimeUnixNano": "1797502739395782100",
+              "startTimeUnixNano": "1798023626770428000",
+              "endTimeUnixNano": "1798023626770428100",
               "attributes": [
                 {
                   "key": "receipt.id",
@@ -645,12 +741,12 @@
               ]
             },
             {
-              "traceId": "56bec96406dbb3063e1d79f5b9e15987",
+              "traceId": "c2dc87cdfd0f9a125d5d638e3c71df37",
               "spanId": "5e00000000000003",
               "name": "ticket.update.receipt",
               "kind": 1,
-              "startTimeUnixNano": "1797502739396782000",
-              "endTimeUnixNano": "1797502739396782100",
+              "startTimeUnixNano": "1798023626771428000",
+              "endTimeUnixNano": "1798023626771428100",
               "attributes": [
                 {
                   "key": "receipt.id",

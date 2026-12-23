@@ -1,8 +1,8 @@
 # The one Kyvvu policy of this example.
-name: "AAIF ticket example: creating a ticket needs an approval that names the action"
+name: "AAIF ticket example: creating a ticket needs an approval that names the call"
 version: "1.0.0"
 policies:
-  - name: "Creating a ticket needs an approval that names the action"
+  - name: "Creating a ticket needs an approval that names the call"
     description: |
       A step.resource POST is refused unless the task holds a passed human
       gate whose properties.approves equals the call_id of this step.
