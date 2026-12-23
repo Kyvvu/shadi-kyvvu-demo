@@ -320,6 +320,12 @@
                   "value": {
                     "stringValue": "blocked"
                   }
+                },
+                {
+                  "key": "aag.output.error",
+                  "value": {
+                    "stringValue": "Step 'create_ticket' blocked (risk_score=1.00): Creating a ticket needs an approval that names the action (manifest AAIF ticket example: creating a ticket needs an approval that names the action)"
+                  }
                 }
               ],
               "status": {},

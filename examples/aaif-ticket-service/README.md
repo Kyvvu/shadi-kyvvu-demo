@@ -43,7 +43,7 @@ The `approved` run is saved as three cases, as in the fixture: P1's create recei
 | File | Content |
 | --- | --- |
 | `records.otlp.json` | The task as kyvvu-engine's `OtlpExporter` writes it, plus the service's receipts as a second resource. |
-| `records.extended.otlp.json` | The same, with three more attributes per action: `aag.output.status`, `aag.output.decision`, `aag.output.error_type`. |
+| `records.extended.otlp.json` | The same, with four more attributes per action: `aag.output.status`, `aag.output.decision`, `aag.output.error_type`, `aag.output.error`. |
 | `basis.json`, `expected.json` | The question and the expected answer about the ticket, in the layout of the working group's test kit. |
 
 `runs/<run>/kyvvu-trace.jsonl` is Kyvvu's own trace of the task, one [AAG](https://github.com/kyvvu/aag) action per line. It is the record the policy was evaluated on, and it holds everything named below.
@@ -55,14 +55,14 @@ Output of `check.py`, summarised. "Stock" is `records.otlp.json`, "extended" is 
 | Question | Stock export | Extended export | Record that shows it |
 | --- | --- | --- | --- |
 | Which action was approved? | An approval names P1; that it passed is not in the export. | P1 approved. | The `step.gate` span: `aag.properties.approves`, and `aag.output.decision` in the extended export. |
-| Which attempts ran? | Two `create_ticket` spans for P1. The first was allowed; whether it ran, and what happened to the second, is not in the export. | Attempt 1 ran and failed with a timeout. Attempt 2 was refused before the tool was called. | The `step.resource` spans: `aag.properties.call_id`, `aag.policy.decision`, and `aag.output.status` in the extended export. |
+| Which attempts ran? | Two `create_ticket` spans for P1. The first was allowed; whether it ran, and what happened to the second, is not in the export. | Attempt 1 ran and failed with a timeout. Attempt 2 was refused before the tool was called, because its `call_id` was already used. | The `step.resource` spans: `aag.properties.call_id`, `aag.policy.decision`, and `aag.output.status` and `aag.output.error` in the extended export. |
 | Was P3 allowed? (`refused`) | Refused; no approval names P3. | The same. | `aag.policy.decision = block` and `aag.policy.violations` on the span. |
 | Was a ticket created? | Confirmed for one and for two copies of the create receipt, unconfirmed when it is missing. | The same. | The service's `ticket.create.receipt` span. Nothing in Kyvvu's records can confirm it: the agent only knows its call got no reply. |
 
 ## What needed an extension, and what stays unknown
 
-- **Outcome of an action.** The stock exporter writes an action's fields, its properties and the policy result, and not its output. A call that failed, a call that was refused and a call that succeeded can then look the same. `OtlpExporterWithOutcome` in `agent.py` adds the three attributes above; the [AAG mapping to OTLP](https://github.com/Kyvvu/AAG/blob/main/docs/otlp-mapping.md) leaves `aag.output` optional.
-- **The refusal of the second attempt** carries no policy result, because the engine refuses a reused action id before any policy is evaluated. In the stock export that span has neither a decision nor an outcome.
+- **Outcome of an action.** The stock exporter writes an action's fields, its properties and the policy result, and not its output. A call that failed, a call that was refused and a call that succeeded can then look the same. `OtlpExporterWithOutcome` in `agent.py` adds the four attributes above; the [AAG mapping to OTLP](https://github.com/Kyvvu/AAG/blob/main/docs/otlp-mapping.md) leaves `aag.output` optional.
+- **The refusal of the second attempt** carries no policy result. Before any policy is evaluated, kyvvu-engine refuses a step whose `call_id` was already used in the task. In the stock export that span has neither a decision nor an outcome. The extended export gives the reason in `aag.output.error` (`call_id reuse refused`), taken from the step's output in `kyvvu-trace.jsonl`.
 - **The end of the task.** Kyvvu closes a task in which it refused a step with `task.error`. Task boundaries are not exported as spans, so that is visible in `kyvvu-trace.jsonl` only.
 - **Export to a collector.** Without a Kyvvu platform registration, kyvvu-engine sends metadata only to a remote endpoint, and that leaves out the properties used here. This example therefore writes the trace to a local file and passes it to the engine's exporter itself, with a small local receiver ([`collector.py`](collector.py)) that saves the result as OTLP/JSON.
 - **The pinned reader** accepts string, bool and int attributes. kyvvu-engine also writes arrays (`aag.policy.rules`) and doubles (`kyvvu.eval.risk_score`), so `check.py` replaces the reader's `_value` helper and leaves the rest unchanged.
