@@ -63,20 +63,21 @@ def build_kernel(trace_file: pathlib.Path) -> Kyvvu:
 
 
 class OtlpExporterWithOutcome(OtlpExporter):
-    """kyvvu-engine's exporter plus three attributes taken from each action's output.
+    """kyvvu-engine's exporter plus four attributes taken from each action's output.
 
     The stock exporter writes the action's own fields, its properties and the
     policy result. It does not write the output, so a call that failed, a call
     that was refused and a call that succeeded look the same. The AAG mapping
-    leaves ``aag.output`` optional; this subclass adds the three leaves a
-    reader needs.
+    leaves ``aag.output`` optional; this subclass adds the four leaves a
+    reader needs. ``error`` carries the reason when kyvvu-engine refuses a step
+    before any policy is evaluated, as for a reused ``call_id``.
     """
 
     @staticmethod
     def _step_attributes(step: dict) -> dict:
         attrs = OtlpExporter._step_attributes(step)
         output = step.get("output") or {}
-        for leaf in ("status", "decision", "error_type"):
+        for leaf in ("status", "decision", "error_type", "error"):
             if isinstance(output.get(leaf), str):
                 attrs[f"aag.output.{leaf}"] = output[leaf]
         return attrs

@@ -67,7 +67,8 @@ def kyvvu_answers(export: dict, action: str) -> dict:
         status = a.get("aag.output.status")
         decision = a.get("aag.policy.decision")
         if status == "blocked" or decision == "block":
-            attempts.append("refused before the tool was called")
+            reason = a.get("aag.output.error")
+            attempts.append("refused before the tool was called" + (f" ({reason})" if reason else ""))
         elif status:
             attempts.append(f"ran ({status})")
         elif decision:

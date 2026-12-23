@@ -308,6 +308,12 @@
                   "value": {
                     "stringValue": "TimeoutError"
                   }
+                },
+                {
+                  "key": "aag.output.error",
+                  "value": {
+                    "stringValue": "no reply from the ticket service"
+                  }
                 }
               ],
               "status": {},
@@ -380,6 +386,12 @@
                   "key": "aag.output.status",
                   "value": {
                     "stringValue": "blocked"
+                  }
+                },
+                {
+                  "key": "aag.output.error",
+                  "value": {
+                    "stringValue": "Step 'create_ticket' blocked (risk_score=1.00): call_id reuse refused"
                   }
                 }
               ],
