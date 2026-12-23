@@ -52,7 +52,7 @@ def kyvvu_answers(export: dict, action: str) -> dict:
     spans.sort(key=lambda a: int(a.get("aag.seq", 0)))
 
     gates = [a for a in spans if a.get("aag.kind") == "step.gate"
-             and a.get("aag.properties.approves") == action]
+             and a.get("aag.properties.action_ref") == action]
     if not gates:
         approved = "no approval names this action"
     elif all("aag.output.decision" not in g for g in gates):
@@ -62,7 +62,7 @@ def kyvvu_answers(export: dict, action: str) -> dict:
 
     attempts = []
     for a in spans:
-        if a.get("aag.properties.call_id") != action or a.get("aag.kind") == "step.gate":
+        if a.get("aag.properties.action_ref") != action or a.get("aag.kind") == "step.gate":
             continue
         status = a.get("aag.output.status")
         decision = a.get("aag.policy.decision")

@@ -5,12 +5,19 @@
 
 It runs the workflow of the working group's ticket-service fixture twice:
 
-* ``approved``: P1 (create a ticket) is approved. The first attempt reaches the
-  service and its reply is lost. The agent tries again; Kyvvu refuses that
-  second attempt, because the call_id P1 was already used in this task. P2 then updates
-  the ticket.
-* ``refused``: the approval names P1 and the agent tries to create a ticket as
-  P3. Kyvvu refuses that step before the tool is called.
+* ``approved``: the first call to create the ticket for P1 is approved. That
+  call reaches the service and its reply is lost. The agent tries again with a
+  new call; no approval names that call, so Kyvvu's policy refuses it before
+  the tool is called. P2 then updates the ticket.
+* ``refused``: the approval names the first call for P1, and the agent tries
+  to create a ticket as P3. Kyvvu's policy refuses that call before the tool
+  is called.
+
+Three ids are kept apart. ``action_ref`` is the fixture's action id (P1, P2,
+P3), shared by every attempt at that action. ``call_id`` names one call
+(P1-1, P1-2); the approval names a call in ``approves``, and Kyvvu allows a
+``call_id`` once per task. Kyvvu gives every recorded step its own
+``action_id``.
 
 Each run leaves Kyvvu's own trace (``kyvvu-trace.jsonl``) and the same task as
 OTLP spans, written by kyvvu-engine's ``OtlpExporter``. The receipts of the mock
@@ -69,8 +76,7 @@ class OtlpExporterWithOutcome(OtlpExporter):
     policy result. It does not write the output, so a call that failed, a call
     that was refused and a call that succeeded look the same. The AAG mapping
     leaves ``aag.output`` optional; this subclass adds the four leaves a
-    reader needs. ``error`` carries the reason when the Kyvvu SDK refuses a step
-    before kyvvu-engine evaluates any policy, as for a reused ``call_id``.
+    reader needs. ``error`` carries the reason a call failed or was refused.
     """
 
     @staticmethod
@@ -134,20 +140,24 @@ def run(kv: Kyvvu, service: TicketService, create_as: str) -> None:
         receipt = service.write("P2", "update", ticket_id)
         return {"receipt_id": receipt["receipt"], "ticket_id": receipt["ticket"]}
 
-    # The action id travels as properties.call_id, the field the gate rule binds an approval to.
-    create = kv.step(ActionKind.step_resource, Verb.POST, step_name="create_ticket",
-                     properties={"call_id": create_as})(create_ticket)
+    def create_call(attempt: int):
+        """``create_ticket`` as one call: its own call_id, the fixture's action id as action_ref."""
+        return kv.step(ActionKind.step_resource, Verb.POST, step_name="create_ticket",
+                       properties={"call_id": f"{create_as}-{attempt}", "action_ref": create_as},
+                       )(create_ticket)
+
     update = kv.step(ActionKind.step_resource, Verb.PATCH, step_name="update_ticket",
-                     properties={"call_id": "P2"})(update_ticket)
+                     properties={"call_id": "P2-1", "action_ref": "P2"})(update_ticket)
 
     kv.start_task()
-    # The approval is a step of its own. It names the action it approves.
+    # The approval is a step of its own. It names the one call it approves.
     kv.add_step(ActionKind.step_gate, "approval",
-                properties={"kind": "human", "approves": "P1", "intent": "create_ticket"},
+                properties={"kind": "human", "approves": "P1-1", "action_ref": "P1",
+                            "intent": "create_ticket"},
                 output={"decision": "pass"})
     for attempt in (1, 2):
         try:
-            create("Printer on floor 3 is out of toner")
+            create_call(attempt)("Printer on floor 3 is out of toner")
             print(f"   create, attempt {attempt}: reply received")
             break
         except TimeoutError:
