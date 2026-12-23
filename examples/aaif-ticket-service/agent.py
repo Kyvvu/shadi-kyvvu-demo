@@ -7,7 +7,7 @@ It runs the workflow of the working group's ticket-service fixture twice:
 
 * ``approved``: P1 (create a ticket) is approved. The first attempt reaches the
   service and its reply is lost. The agent tries again; Kyvvu refuses that
-  second attempt, because the approval of P1 was already used. P2 then updates
+  second attempt, because the call_id P1 was already used in this task. P2 then updates
   the ticket.
 * ``refused``: the approval names P1 and the agent tries to create a ticket as
   P3. Kyvvu refuses that step before the tool is called.
@@ -69,8 +69,8 @@ class OtlpExporterWithOutcome(OtlpExporter):
     policy result. It does not write the output, so a call that failed, a call
     that was refused and a call that succeeded look the same. The AAG mapping
     leaves ``aag.output`` optional; this subclass adds the four leaves a
-    reader needs. ``error`` carries the reason when kyvvu-engine refuses a step
-    before any policy is evaluated, as for a reused ``call_id``.
+    reader needs. ``error`` carries the reason when the Kyvvu SDK refuses a step
+    before kyvvu-engine evaluates any policy, as for a reused ``call_id``.
     """
 
     @staticmethod
