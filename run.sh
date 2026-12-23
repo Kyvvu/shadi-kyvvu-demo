@@ -16,7 +16,7 @@ OUT=$PKG/agent-out                   # the only directory SHADI lets the agent w
 PY=$AGENT/.venv/bin/python
 PYTHON=${PYTHON:-python3}            # interpreter used to create the venv (3.12 or newer)
 KYVVU_VERSION=${KYVVU_VERSION:-2.0.1}  # the kyvvu SDK release the outcomes below were verified with
-export SHADI_VERSION=${SHADI_VERSION:-0.6.0}  # the shadictl release the outcomes were verified with; the installer's "latest" lookup can pick an unrelated AGNTCY tag
+export SHADI_VERSION=${SHADI_VERSION:-0.6.1}  # the shadictl release the outcomes were verified with; the installer's "latest" lookup can pick an unrelated AGNTCY tag
 
 export AGENT_OUT=$OUT
 unset KV_API_KEY                     # this demo never talks to the platform
