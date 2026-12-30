@@ -6,10 +6,7 @@
 Two checks, both from the exported records only:
 
 1. Was a ticket created? This uses the ``reference`` reader of the working
-   group's test kit, unchanged, and compares with ``expected.json``. That reader
-   accepts string, bool and int attributes only, and kyvvu-engine also writes
-   arrays and doubles, so its ``_value`` helper is replaced here by one that
-   accepts every OTLP value kind.
+   group's test kit, unchanged, and compares with ``expected.json``.
 2. Which action was approved, and which attempts ran? Read from Kyvvu's spans,
    for the stock export and for the extended one.
 """
@@ -35,7 +32,6 @@ def load_reader(kit: pathlib.Path):
     spec = importlib.util.spec_from_file_location("kit_run", kit / "run.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module._value = any_value
     return module
 
 
