@@ -17,7 +17,7 @@ python3 -m venv .venv && .venv/bin/pip install kyvvu==2.0.1     # brings kyvvu-e
 To read the exports with the working group's pinned reader:
 
 ```bash
-base=https://raw.githubusercontent.com/astrogilda-forks/wg-observability-and-traceability/2cda31d4ce54ef7495c7ed83d683f5b77a4c69f9/test-kit
+base=https://raw.githubusercontent.com/astrogilda-forks/wg-observability-and-traceability/57c4f7e6a4d616a7e76545c419afd8f9f470e493/test-kit
 mkdir -p kit && for f in run.py requirements.txt; do curl -fsS "$base/$f" -o "kit/$f"; done
 .venv/bin/pip install -r kit/requirements.txt
 .venv/bin/python check.py kit
@@ -73,5 +73,4 @@ Output of `check.py`, summarised. "Stock" is `records.otlp.json`, "extended" is 
 - **Linking attempts to an action.** The export links both P1 attempts to P1 only through `aag.properties.action_ref`, a property this example sets. Another runtime may name attempts differently, so a reader should keep a row for every observed attempt, also one it cannot link to an approved action.
 - **The end of the task.** The export has a span for the task with its ids, but not whether the task ended with `task.end` or `task.error`. That is in `kyvvu-trace.jsonl` only.
 - **Export to a collector.** Without a Kyvvu platform registration, kyvvu-engine sends metadata only to a remote endpoint, and that leaves out the properties used here. This example therefore writes the trace to a local file and passes it to the engine's exporter itself, with a small local receiver ([`collector.py`](collector.py)) that saves the result as OTLP/JSON.
-- **The pinned reader** accepts string, bool and int attributes. kyvvu-engine also writes arrays (`aag.policy.rules`) and doubles (`kyvvu.eval.risk_score`), so `check.py` replaces the reader's `_value` helper and leaves the rest unchanged.
 - **Who approved.** The approval is scripted. The export shows that an approval for P1 was recorded, not who gave it.
